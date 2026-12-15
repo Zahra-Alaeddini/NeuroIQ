@@ -1,10 +1,11 @@
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
 
 const source = path.resolve(__dirname, '..');
 const destination = path.join(__dirname, 'bundle');
-const staging = path.join(os.tmpdir(), `neuroiq-stage-${process.pid}`);
+// Keep staging outside the source tree but on the same volume as the
+// destination. This avoids cross-drive rename errors and recursive-copy-into-self.
+const staging = path.join(path.dirname(source), `.neuroiq-stage-${process.pid}`);
 
 if (fs.existsSync(destination)) fs.rmSync(destination, { recursive: true, force: true });
 if (fs.existsSync(staging)) fs.rmSync(staging, { recursive: true, force: true });
@@ -17,10 +18,14 @@ function shouldCopy(sourcePath) {
   if (parts.some(part => part.endsWith('.pyc'))) return false;
   if (parts[parts.length - 1] === '.env') return false;
   if (parts[parts.length - 1].startsWith('.env.') && parts[parts.length - 1] !== '.env.example') return false;
-  if (relative === path.join('backend', '.env')) return false;
   return true;
 }
 
-fs.cpSync(source, staging, { recursive: true, filter: shouldCopy });
-fs.renameSync(staging, destination);
-console.log(`Staged NeuroIQ project from ${source} to ${destination}`);
+try {
+  fs.cpSync(source, staging, { recursive: true, filter: shouldCopy });
+  fs.renameSync(staging, destination);
+  console.log(`Staged NeuroIQ project from ${source} to ${destination}`);
+} catch (error) {
+  fs.rmSync(staging, { recursive: true, force: true });
+  throw error;
+}
