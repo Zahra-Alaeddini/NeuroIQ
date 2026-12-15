@@ -1,0 +1,29 @@
+{
+  "predictions": [
+    {
+      "image_type": "scalp_topography",
+      "legend_and_scale": "-2 to +2 z",
+      "frequency_bands": [
+        "Alpha"
+      ],
+      "electrode_labels": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "image_type": "scalp_topography",
+      "legend_and_scale": "-2 to +2 z",
+      "frequency_bands": [
+        "Alpha"
+      ],
+      "electrode_labels": [
+        "O1",
+        "O2"
+      ]
+    }
+  ],
+  "_warning": "SYNTHETIC FORMAT EXAMPLE ONLY. These example labels are not a benchmark and must not be used to claim model performance. Replace both arrays with independent expert annotations."
+}

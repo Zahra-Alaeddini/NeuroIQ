@@ -1,0 +1,21 @@
+{
+  "dataset_name": "deidentified_real_device_images",
+  "split": "test",
+  "annotation_protocol": "two blinded expert reviewers with adjudication",
+  "annotator_count": 2,
+  "adjudicated": true,
+  "records": [
+    {
+      "image": "images/deviceA_case001.png",
+      "split": "test",
+      "device": "Manufacturer Model / software version",
+      "gold": {
+        "image_type": "scalp_topography",
+        "electrode_labels": ["Fp1", "Fp2", "Cz"],
+        "frequency_bands": ["Alpha"],
+        "visible_labels": ["Eyes closed"],
+        "legend_and_scale": "-3 to +3 µV"
+      }
+    }
+  ]
+}

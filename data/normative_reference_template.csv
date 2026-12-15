@@ -1,0 +1,2 @@
+feature,age_min,age_max,sex,condition,montage,reference,mean,sd,n,source,version
+relative_alpha_power_O1,20,29,female,eyes_closed,10-20,linked_ears,0.0,1.0,100,EXAMPLE_SYNTHETIC_DO_NOT_USE_AS_NORM,template-only
